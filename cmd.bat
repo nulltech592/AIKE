@@ -56,7 +56,7 @@ public class SlayerScanner {
 
     private static List<IntPtr> AddressesBySlayer = new List<IntPtr>();
     private static ConcurrentDictionary<long, byte[]> originalValuesbySlayer = new ConcurrentDictionary<long, byte[]>();
-    private static readonly string Signature = "FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 00 00 00 00 00 00 A5 43";
+    private static readonly string Signature = "FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 00 00 00 00 00 00 A5 43";
 
     private static IntPtr GetHandle() {
         Process targetProc = Process.GetProcessesByName("HD-Player").FirstOrDefault() 
@@ -123,8 +123,8 @@ public class SlayerScanner {
         if (hProcess == IntPtr.Zero) return;
 
         foreach (IntPtr addr in AddressesBySlayer) {
-            IntPtr addrRead = new IntPtr(addr.ToInt64() + 0xB8);
-            IntPtr addrWrite = new IntPtr(addr.ToInt64() + 0xBC);
+            IntPtr addrRead = new IntPtr(addr.ToInt64() + 0xBC);
+            IntPtr addrWrite = new IntPtr(addr.ToInt64() + 0xB8);
             byte[] valRead = new byte[8];
             byte[] valWrite = new byte[8];
             IntPtr ignored;
